@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marvel – Ocean 2025</title>
+  <link rel="shortcut icon" href="./assets/img/logo.png" type="image/x-icon">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #fff3f6, #f3e5f5);
+      padding: 40px 20px;
+      margin: 0;
+      color: #333;
+    }
+    h1 {
+      color: #d81b60;
+      margin-top: -5px;
+      margin-bottom: 10px;
+      font-size: 2em;
+    }
+    p {
+      font-size: 1.1em;
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+    .gift-box {
+      margin: 40px auto;
+      width: 200px;
+      cursor: pointer;
+      animation: wiggle 2s infinite ease-in-out;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(2deg); }
+      50% { transform: rotate(-2deg); }
+      75% { transform: rotate(2deg); }
+    }
+    .gift-box img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    #video-container {
+      display: none;
+      margin-top: 30px;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    #video-container.show {
+      display: block;
+      opacity: 1;
+    }
+    iframe {
+      width: 90%;
+      max-width: 720px;
+      aspect-ratio: 16 / 9;
+      border-radius: 15px;
+      border: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      background: black;
+    }
+    a.download {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #d81b60;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: background 0.3s;
+      font-size: 1em;
+    }
+    a.download:hover { background: #ad1457; }
+
+    @media (max-width: 768px) {
+      body { padding: 25px 15px; }
+      h1 { font-size: 1.5em; }
+      p { font-size: 1em; margin: 8px 0; }
+      .gift-box { width: 140px; margin: 30px auto; }
+      iframe { width: 100%; max-width: 100%; height: auto; }
+      a.download { font-size: 0.95em; padding: 8px 16px; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 1.3em; }
+      p { font-size: 0.95em; }
+      .gift-box { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>CHUYẾN TÀU MANG TÊN MARVEL – OCEAN 🚢</h1>
+  <p>Một hành trình đặc biệt, nơi những con người cùng nhau học hỏi, cùng nhau lớn lên.</p>
+  <p>Hãy mở món quà này – để cùng sống lại những khoảnh khắc đáng nhớ nhất 💫</p>
+
+  <div class="gift-box" id="giftBox" onclick="openGift()">
+    <img src="./assets/img/giftbox.png" alt="Gift Box" />
+  </div>
+
+  <div id="video-container">
+    <iframe
+      id="gift-video"
+      src=""
+      allowfullscreen
+      allow="autoplay; encrypted-media"
+    ></iframe>
+    <br><a id="downloadBtn" class="download" href="#" download>⬇️ Tải video về</a>
+
+  </div>
+
+  <script>
+    function openGift() {
+      const box = document.getElementById("giftBox");
+      const videoContainer = document.getElementById("video-container");
+      const iframe = document.getElementById("gift-video");
+      const downloadBtn = document.getElementById("downloadBtn");
+
+
+      // Ẩn hộp quà
+      box.style.transform = "scale(1.3)";
+      box.style.opacity = "0";
+      box.style.transition = "transform 0.6s ease, opacity 0.6s ease";
+
+      setTimeout(() => {
+        box.style.display = "none";
+        videoContainer.classList.add("show");
+
+        // Gán link YouTube và tự động phát
+        iframe.src = "https://www.youtube.com/embed/v91COLaQy30?autoplay=1";
+      }, 600); 
+        downloadBtn.href = "https://drive.google.com/uc?export=download&id=1MGeMNq-Ger8cgh2B9CQ2Elv0Jh8AuTgQ"; 
+
+    } 
+  </script> 
+</body> 
+</html>
